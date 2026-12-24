@@ -4,7 +4,7 @@ If you believe a flaw in Orbit could expose private data, bypass a protection or
 
 ## Report a vulnerability
 
-Email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Orbit%20security%20report) with the subject **Orbit security report**. If GitHub offers **Report a vulnerability** on this repository, you can use that private channel instead.
+GitHub private vulnerability reporting is enabled for Orbit. [Report a vulnerability privately on GitHub](https://github.com/APEX-Studio-OSS/Orbit/security/advisories/new) or email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Orbit%20security%20report) with the subject **Orbit security report**.
 
 Start with a short description and include the following details where safe.
 
@@ -17,7 +17,7 @@ Never send real databases, private SQL history, recovery files, signing keys, pa
 
 ## What we review
 
-We prioritise the current source on the default branch and the latest official Android release when available. Reports about older versions are welcome, especially if the issue could affect existing data or an upgrade. We do not promise fixes for every older release.
+[Orbit v1.0.0 (build 12)](https://github.com/APEX-Studio-OSS/Orbit/releases/tag/v1.0.0) is the latest supported Android release. We prioritise this release and the current source on the default branch. Reports about older versions are welcome, especially if the issue could affect existing data or an upgrade. We do not promise fixes for every older release.
 
 Examples include unintended access across databases, disclosure through saved results or profile images, bypasses of SQL restrictions, and suspected tampering with a release. Please test only on devices and data you own or have permission to use. Stop if testing could expose someone else's data or cause further loss.
 

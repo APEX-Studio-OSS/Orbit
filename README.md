@@ -2,6 +2,16 @@
 
 Orbit is an offline SQL practice app for Android 7.0 and later (API 24+). Write a query in a chat, inspect the result, then switch to **Design** to see how the tables fit together. Both views work on the same local SQLite database. No account or server is required.
 
+[Orbit product page](https://apexstudiooss.com/store/orbit/) · [Privacy Policy](https://apexstudiooss.com/store/orbit/privacy/) · [Help and Support](https://apexstudiooss.com/store/orbit/support/) · [Terms and Conditions](https://apexstudiooss.com/store/orbit/terms/)
+
+## Download Orbit for Android
+
+APEX Studio released [Orbit v1.0.0 (build 12)](https://github.com/APEX-Studio-OSS/Orbit/releases/tag/v1.0.0) on 24 December 2026.
+
+Download the [Android APK](https://github.com/APEX-Studio-OSS/Orbit/releases/download/v1.0.0/Orbit-v1.0.0.apk) and its [SHA-256 checksum](https://github.com/APEX-Studio-OSS/Orbit/releases/download/v1.0.0/Orbit-v1.0.0.sha256) from the official GitHub release. Before installing, verify that the SHA-256 hash of `Orbit-v1.0.0.apk` matches the value in `Orbit-v1.0.0.sha256`.
+
+## Run your first query
+
 On a fresh install, run each statement separately with **Run**.
 
 ```sql
@@ -12,7 +22,7 @@ SELECT title FROM books WHERE id = 1;
 
 Creating the first table creates **Workspace** unless you name a database first. In **Design**, use **New Table** to define columns, keys and relationships. **Create Table** saves a new definition. **Save** applies pending edits to an existing table. Search chats to revisit snapshots and drafts, manage databases from the sidebar and review daily or weekly activity in Settings.
 
-The [product guide](docs/product.md) explains the six local commands, row editing and deletion choices. The [architecture guide](docs/architecture.md) covers SQL limits, storage and recovery. See the [changelog](CHANGELOG.md) for the planned release.
+The [product guide](docs/product.md) explains the six local commands, row editing and deletion choices. The [architecture guide](docs/architecture.md) covers SQL limits, storage and recovery. See the [changelog](CHANGELOG.md) for release notes.
 
 ## SQL limits
 
@@ -69,4 +79,4 @@ The [School seed](test/fixtures/school.sql) and [SQL cases](test/fixtures/orbit-
 
 ## Maintenance and security
 
-APEX Studio maintains Orbit. External pull requests are not accepted. Keep suspected vulnerabilities, reproduction details, credentials, personal data and database files out of public issues and discussions. Share sensitive reports only through a private channel verified by APEX Studio.
+APEX Studio maintains Orbit. External pull requests are not accepted. Keep suspected vulnerabilities, reproduction details, credentials, personal data and database files out of public issues and discussions. Follow the [security policy](SECURITY.md) to report a vulnerability privately.
