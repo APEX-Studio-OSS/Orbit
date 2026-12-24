@@ -1,0 +1,31 @@
+name: Feature Request
+description: Suggest an improvement to Orbit for Android.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe one improvement at a time. Use fictional examples and leave out private SQL, personal details and database files.
+
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Tell us where you get stuck or which task takes more effort than you expect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: How would you like Orbit to work?
+      description: Describe the change and how it would help you.
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you handle this today?
+      description: If you have a workaround, explain what still makes the task difficult.

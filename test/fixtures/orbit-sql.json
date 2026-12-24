@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "seed": "assets/lessons/school.sql",
+  "connection": "Use a fresh database with foreign_keys ON for each case. Setup statements represent approved changes. Read rows in order with typed cells. For failures check the constraint family and verify the after query.",
+  "cases": [
+    {
+      "id": "left-preserves-unmatched",
+      "setup": [],
+      "query": "SELECT s.name, r.marks FROM students AS s LEFT JOIN scores AS r ON s.id = r.student_id ORDER BY s.name, r.marks;",
+      "columns": [
+        "name",
+        "marks"
+      ],
+      "rows": [
+        [
+          "Arjun",
+          80
+        ],
+        [
+          "Mira",
+          87
+        ],
+        [
+          "Mira",
+          92
+        ],
+        [
+          "Neha",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "inner-keeps-two-mira-records",
+      "setup": [],
+      "query": "SELECT s.name, r.marks FROM students AS s INNER JOIN scores AS r ON s.id = r.student_id ORDER BY s.name, r.marks;",
+      "columns": [
+        "name",
+        "marks"
+      ],
+      "rows": [
+        [
+          "Arjun",
+          80
+        ],
+        [
+          "Mira",
+          87
+        ],
+        [
+          "Mira",
+          92
+        ]
+      ]
+    },
+    {
+      "id": "missing-score",
+      "setup": [],
+      "query": "SELECT s.name FROM students AS s LEFT JOIN scores AS r ON s.id = r.student_id WHERE r.id IS NULL ORDER BY s.name;",
+      "columns": [
+        "name"
+      ],
+      "rows": [
+        [
+          "Neha"
+        ]
+      ]
+    },
+    {
+      "id": "averages",
+      "setup": [],
+      "query": "SELECT s.name, AVG(r.marks) AS average FROM students AS s LEFT JOIN scores AS r ON s.id = r.student_id GROUP BY s.id, s.name ORDER BY s.name;",
+      "columns": [
+        "name",
+        "average"
+      ],
+      "rows": [
+        [
+          "Arjun",
+          80.0
+        ],
+        [
+          "Mira",
+          89.5
+        ],
+        [
+          "Neha",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "counts-include-unmatched",
+      "setup": [],
+      "query": "SELECT COUNT(*) AS joined, COUNT(r.marks) AS marked FROM students AS s LEFT JOIN scores AS r ON s.id = r.student_id;",
+      "columns": [
+        "joined",
+        "marked"
+      ],
+      "rows": [
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "having",
+      "setup": [],
+      "query": "SELECT student_id, COUNT(*) AS attempts FROM scores GROUP BY student_id HAVING COUNT(*) > 1 ORDER BY student_id;",
+      "columns": [
+        "student_id",
+        "attempts"
+      ],
+      "rows": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "order-limit",
+      "setup": [],
+      "query": "SELECT marks FROM scores WHERE marks >= 80 ORDER BY marks DESC LIMIT 2;",
+      "columns": [
+        "marks"
+      ],
+      "rows": [
+        [
+          92
+        ],
+        [
+          87
+        ]
+      ]
+    },
+    {
+      "id": "empty-result",
+      "setup": [],
+      "query": "SELECT id, marks FROM scores WHERE marks > 100 ORDER BY id;",
+      "columns": [
+        "id",
+        "marks"
+      ],
+      "rows": []
+    },
+    {
+      "id": "null-literal-empty",
+      "setup": [
+        "CREATE TABLE notes (id INTEGER PRIMARY KEY, value TEXT);",
+        "INSERT INTO notes (id) VALUES (1);",
+        "INSERT INTO notes (id, value) VALUES (2,'NULL');",
+        "INSERT INTO notes (id, value) VALUES (3,'');"
+      ],
+      "query": "SELECT id, value FROM notes ORDER BY id;",
+      "columns": [
+        "id",
+        "value"
+      ],
+      "rows": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          "NULL"
+        ],
+        [
+          3,
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "apostrophe-unicode",
+      "setup": [
+        "INSERT INTO students (id,name) VALUES (4,'রিয়া O''Neil');"
+      ],
+      "query": "SELECT name FROM students WHERE id = 4;",
+      "columns": [
+        "name"
+      ],
+      "rows": [
+        [
+          "রিয়া O'Neil"
+        ]
+      ]
+    },
+    {
+      "id": "update",
+      "setup": [
+        "UPDATE scores SET marks = 95 WHERE id = 2;"
+      ],
+      "query": "SELECT marks FROM scores WHERE id = 2;",
+      "columns": [
+        "marks"
+      ],
+      "rows": [
+        [
+          95
+        ]
+      ]
+    },
+    {
+      "id": "filtered-delete",
+      "setup": [
+        "DELETE FROM scores WHERE id = 2;"
+      ],
+      "query": "SELECT id FROM scores ORDER BY id;",
+      "columns": [
+        "id"
+      ],
+      "rows": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "id": "create-link",
+      "setup": [
+        "CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL);",
+        "CREATE TABLE loans (id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL REFERENCES books(id));",
+        "INSERT INTO books (id, title) VALUES (1, 'Matilda');",
+        "INSERT INTO loans (id, book_id) VALUES (1, 1);"
+      ],
+      "query": "SELECT l.book_id, b.title FROM loans AS l INNER JOIN books AS b ON l.book_id = b.id ORDER BY l.id;",
+      "columns": [
+        "book_id",
+        "title"
+      ],
+      "rows": [
+        [
+          1,
+          "Matilda"
+        ]
+      ]
+    },
+    {
+      "id": "alter-add-column",
+      "setup": [
+        "ALTER TABLE scores ADD COLUMN term TEXT;"
+      ],
+      "query": "SELECT id, term FROM scores ORDER BY id;",
+      "columns": [
+        "id",
+        "term"
+      ],
+      "rows": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          3,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "duplicate-key",
+      "setup": [],
+      "query": "INSERT INTO scores (id, student_id, marks) VALUES (2, 1, 74);",
+      "sqliteErrorFamily": "SQLITE_CONSTRAINT",
+      "after": "SELECT id, student_id, marks FROM scores ORDER BY id;",
+      "expected": [
+        [
+          1,
+          1,
+          87
+        ],
+        [
+          2,
+          1,
+          92
+        ],
+        [
+          3,
+          2,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "fk-violation",
+      "setup": [],
+      "query": "INSERT INTO scores (id, student_id, marks) VALUES (4, 99, 74);",
+      "sqliteErrorFamily": "SQLITE_CONSTRAINT",
+      "after": "SELECT id, student_id, marks FROM scores ORDER BY id;",
+      "expected": [
+        [
+          1,
+          1,
+          87
+        ],
+        [
+          2,
+          1,
+          92
+        ],
+        [
+          3,
+          2,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "check-violation",
+      "setup": [],
+      "query": "UPDATE scores SET marks = 101 WHERE id = 2;",
+      "sqliteErrorFamily": "SQLITE_CONSTRAINT",
+      "after": "SELECT id, student_id, marks FROM scores ORDER BY id;",
+      "expected": [
+        [
+          1,
+          1,
+          87
+        ],
+        [
+          2,
+          1,
+          92
+        ],
+        [
+          3,
+          2,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "referenced-parent",
+      "setup": [],
+      "query": "DELETE FROM students WHERE id = 1;",
+      "sqliteErrorFamily": "SQLITE_CONSTRAINT",
+      "after": "SELECT id, student_id, marks FROM scores ORDER BY id;",
+      "expected": [
+        [
+          1,
+          1,
+          87
+        ],
+        [
+          2,
+          1,
+          92
+        ],
+        [
+          3,
+          2,
+          80
+        ]
+      ]
+    }
+  ]
+}

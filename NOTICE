@@ -1,0 +1,13 @@
+Orbit
+Copyright 2026 Subhodeep Rajak, APEX Studio
+
+APEX Studio develops and maintains Orbit, an Android workspace for
+practising SQL and designing local databases.
+
+The original Orbit source code and documentation are licensed under the
+Apache License, Version 2.0. See LICENSE for the terms.
+
+Third-party components retain their own licenses and notices. Orbit uses
+the public-domain SQLite engine and a separately licensed Dart binding.
+Additional notices are available in assets/notices/ and in the app's
+license list under Settings.

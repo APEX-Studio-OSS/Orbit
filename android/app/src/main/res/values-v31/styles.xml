@@ -1,0 +1,10 @@
+<resources>
+    <style name="LaunchTheme" parent="OrbitWindow">
+        <item name="android:windowBackground">@drawable/orbit_window</item>
+        <item name="android:windowSplashScreenBackground">@color/launch</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/orbit_start</item>
+    </style>
+    <style name="NormalTheme" parent="OrbitWindow">
+        <item name="android:windowBackground">@drawable/orbit_window</item>
+    </style>
+</resources>

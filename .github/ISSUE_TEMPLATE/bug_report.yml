@@ -1,0 +1,70 @@
+name: Bug Report
+description: Report a reproducible problem in Orbit for Android.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use made-up data if you need to show a SQL example. Please keep personal details, real databases, private queries, screenshots with sensitive information and credentials out of public issues.
+
+        If you suspect a security vulnerability, use a private reporting channel. Please do not post the details here.
+
+  - type: input
+    id: version
+    attributes:
+      label: Orbit version
+      description: Include the build number if available.
+      placeholder: "1.0.0 (12)"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model and Android version
+      placeholder: "Pixel 8, Android 16"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did the problem occur?
+      options:
+        - SQL editor or results
+        - Design or table relationships
+        - Databases or chats
+        - Saving or recovery
+        - Profile, activity or settings
+        - Startup, layout or navigation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the starting screen and the actions that led to the problem. Avoid repeating a step that could erase work.
+      placeholder: |
+        1. Open a new practice database.
+        2. Create a table with two columns.
+        3. Switch to Design.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the exact error message if you can share it safely.
+    validations:
+      required: true
