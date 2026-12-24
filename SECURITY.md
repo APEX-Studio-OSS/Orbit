@@ -17,7 +17,9 @@ Never send real databases, private SQL history, recovery files, signing keys, pa
 
 ## What we review
 
-[Orbit v1.0.0 (build 12)](https://github.com/APEX-Studio-OSS/Orbit/releases/tag/v1.0.0) is the latest supported Android release. We prioritise this release and the current source on the default branch. Reports about older versions are welcome, especially if the issue could affect existing data or an upgrade. We do not promise fixes for every older release.
+We prioritise the latest supported Android release and the current source on `main`. The original [GitHub release of Orbit v1.0.0](https://github.com/APEX-Studio-OSS/Orbit/releases/tag/v1.0.0) is Build 12. For Google Play and GitHub installations, check **Settings → About** for the installed build number.
+
+Reports about older versions are welcome, especially if the issue could affect existing data or an upgrade. We do not promise fixes for every older release.
 
 Examples include unintended access across databases, disclosure through saved results or profile images, bypasses of SQL restrictions, and suspected tampering with a release. Please test only on devices and data you own or have permission to use. Stop if testing could expose someone else's data or cause further loss.
 

@@ -14,8 +14,8 @@ body:
     id: version
     attributes:
       label: Orbit version
-      description: Include the build number if available.
-      placeholder: "1.0.0 (12)"
+      description: Check Settings → About for the version and build. If known, mention whether you used Google Play, the GitHub APK or a source build.
+      placeholder: "1.0.0 (13)"
     validations:
       required: true
 
