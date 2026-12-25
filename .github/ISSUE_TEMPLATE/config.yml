@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Help and Support
+  - name: Orbit Help and Support
     url: https://apexstudiooss.com/store/orbit/support/
     about: Get installation help, find answers to common questions or contact APEX Studio.
   - name: Report a security vulnerability
-    url: https://github.com/APEX-Studio-OSS/Orbit/security/advisories/new
-    about: Report a suspected vulnerability privately to the Orbit maintainers.
+    url: https://github.com/APEX-Studio-OSS/Orbit/security/policy
+    about: Report a suspected vulnerability privately through GitHub or email.

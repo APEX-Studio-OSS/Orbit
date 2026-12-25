@@ -1,5 +1,7 @@
 # Orbit by APEX Studio — Architecture
 
+[Windows development setup](#windows-development-setup) · [Test boundaries](#test-boundaries) · [Product guide](product.md)
+
 ## Workspace and Android entry points
 
 [The Flutter entry point](../lib/main.dart) registers the bundled notices, requests Android’s no-backup directory and prepares the launch artwork. A new process starts in SQL mode with a fresh chat UUID. A blank chat needs no catalog row.
@@ -40,7 +42,7 @@ Permanent deletion can leave read-only history and drafts. [Removing private cop
 
 Each [worker job](../lib/engine/worker.dart) runs in an isolate and closes its connections on exit. The repository owns cancellation bytes until jobs finish. [The native adapter](../lib/engine/native.dart) checks SQLite 3.55.0, installs authorization and progress callbacks, sets limits and detects read-only storage. Existing practice databases open without creation. Writable connections require the expected identity, defensive mode, trusted schema disabled and foreign keys enabled.
 
-[The SQL policy](../lib/engine/policy.dart) checks token boundaries, statement shape and top-level filters. SQLite parses the statement, checks the tail and authorizes resolved reads, writes and functions. Internal tables are hidden. The [six local commands](product.md#local-commands) use catalog actions. Error guidance can suggest a visible identifier without running a correction.
+[The SQL policy](../lib/engine/policy.dart) checks [supported statements](product.md#sql-limits), token boundaries and top-level filters. SQLite parses the statement, checks the tail and authorizes resolved reads, writes and functions. Internal tables are hidden. The [six local commands](product.md#local-commands) use catalog actions. Error guidance can suggest a visible identifier without running a correction.
 
 | Resource | Limit |
 | --- | --- |
@@ -65,9 +67,47 @@ Each [worker job](../lib/engine/worker.dart) runs in an isolate and closes its c
 
 Simple additions and renames can use `ALTER TABLE`. A [protected rebuild](../lib/engine/restructure.dart) copies a supported table within the transaction, checks conversions, compares typed values and row identities, and verifies integrity and foreign keys. Unsupported dependencies, unsafe conversions and unmatched parents stop planning. Older chats can contain linked SQL. Running such a draft requires its recorded source and Design state to match. Current Design edits go through **Create Table** or **Save**.
 
-## Native inputs, artwork and notices
+## Windows development setup
 
-The [SQLite preparation script](../tool/sqlite.ps1) checks SHA3-256 archive digests, then checks the Windows DLL, amalgamation and Android outputs against SHA-256 pins. The Dart `sqlite3` hook uses `source: system` with `orbit_sqlite` on Android and a project-relative Windows DLL name. The app module adds only the JNI directory to its native source set. See [Windows setup](../README.md#windows-development-setup) for the toolchain and release procedure.
+Open the Flutter project at the repository root on Windows x64. [pubspec.yaml](../pubspec.yaml) identifies the Dart package as `orbit` and the source version as `1.0.0+13`. The [Android app module](../android/app/build.gradle.kts) uses `com.orbit.apex` for both the application ID and namespace.
+
+| Component | Project configuration |
+| --- | --- |
+| Flutter and Dart | Flutter stable 3.44.8 at the revision in [.metadata](../.metadata), Dart 3.12.2 |
+| Android Studio | Bundled JBR for Gradle, Java and Kotlin targeting JVM 17 |
+| Android SDK | Platform and Build Tools 36, compile and target API 36, minimum API 24 |
+| Android NDK | 28.2.13676358 |
+| Build tools | [Gradle wrapper 9.1.0](../android/gradle/wrapper/gradle-wrapper.properties), [Android Gradle Plugin 9.0.1 and Kotlin 2.3.20](../android/settings.gradle.kts) |
+
+Set `ANDROID_HOME` to the SDK directory. Use the checked-in wrapper, [Gradle lockfile](../android/app/gradle.lockfile) and [verification metadata](../android/gradle/verification-metadata.xml). Run the [dependency and host checks](../README.md#windows-development-setup) from the project root. With a populated cache, use `flutter pub get --offline --enforce-lockfile` for the first step. Initial setup and Android sync may download packages, SDK components, Gradle, plugins and Android dependencies.
+
+### Native SQLite
+
+A complete checkout includes four pinned SQLite 3.55.0 libraries in [.orbit-tmp/native](../.orbit-tmp/native/). No separate download or rebuild is needed.
+
+- The Dart `sqlite3` hook uses `source: system`. Windows x64 tests load `sqlite3.dll` from the native directory.
+- On Android, the hook loads `orbit_sqlite`. Only the JNI directory is added to the app module’s native source set. Gradle checks the exact list of `jni/<abi>/liborbit_sqlite.so` files for `arm64-v8a`, `armeabi-v7a` and `x86_64` and verifies each [SHA-256 pin](../android/gradle/orbit-native.properties).
+
+Restore missing or changed files from a trusted checkout. For a deliberate rebuild, use the pinned NDK and PowerShell 7 with `[System.Security.Cryptography.SHA3_256]::IsSupported` returning `True`. Run `pwsh -File ./tool/sqlite.ps1 -Rebuild` from the root.
+
+The [rebuild script](../tool/sqlite.ps1) downloads missing `sqlite-dll-win-x64-3550000.zip` and `sqlite-amalgamation-3550000.zip` archives, verifies their SHA3-256 digests and checks the DLL, amalgamation and Android outputs against the SHA-256 pins. Stop on a mismatch. Keep downloaded archives and extraction directories out of Git.
+
+### Prepare Build 13 in Android Studio
+
+1. After host checks, run `flutter build apk --release --config-only` from the root. This prepares release plugin registration and local version properties without assembling an APK. Keep pub enabled so Flutter excludes development plugins such as `integration_test`. Repeat after a version change or after regenerating development plugins.
+2. Before syncing the `android` module, check the SDK paths in the untracked `android/local.properties`. Confirm `flutter.versionName=1.0.0` and `flutter.versionCode=13`. Dependency setup alone does not set them. Direct Gradle builds default to `1.0` and `1` if the properties are missing.
+3. Use the `:app` release variant and `lib/main.dart`. Leave `ORBIT_INTERNAL_REVIEW` unset. The repository supplies no release key or debug signing fallback.
+
+APEX Studio signs locally through **Build → Generate Signed Bundle / APK**. Keep keys, credentials and private paths out of Git.
+
+| Distribution | Signing identity |
+| --- | --- |
+| Google Play | Sign the Android App Bundle (`.aab`) with the upload key. Google Play signs delivered APKs with the app signing key. |
+| GitHub | Sign the APK with the permanent APK signing key used for the [original Build 12 release](../README.md#install-and-update). Never substitute the upload key. |
+
+Before distribution, verify the package, version, merged manifest, permissions, signature and native library packaging, including 16 KB alignment. Test on an Android device and check the website destinations.
+
+## Artwork and notices
 
 The checkout includes the launcher densities, adaptive and themed icons, tile, launch frames and Flutter artwork. [The identity generator](../tool/identity.ps1) needs the separately supplied `Orbit-Approved.png` and `Orbit-Monochrome.png` originals. Building from the finished assets does not require those originals.
 
@@ -77,7 +117,17 @@ Flutter and Dart use BSD-style licenses. The MIT-licensed `sqlite3` 3.5.2 and `u
 
 ## Test boundaries
 
-The [host fixture suite](../test/fixtures_test.dart) reads the School seed and SQL cases directly. The historical seed path in the JSON is unused. The [Android integration entry point](../integration_test/orbit_test.dart) takes `ORBIT_SEED` as base64 of the SQL file and `ORBIT_CASES` as base64 of the gzipped JSON via Dart defines. The separate [interruption harness](../integration_test/interruption.dart) also takes `ORBIT_SEED`. Test helpers and these entry points sit outside the production import graph.
+The [host fixture suite](../test/fixtures_test.dart) reads the synthetic [School seed](../test/fixtures/school.sql) and [SQL cases](../test/fixtures/orbit-sql.json) directly. It ignores the historical seed path in the JSON. To run a focused subset of the [full host checks](../README.md#windows-development-setup), use the following command.
+
+```powershell
+flutter test --no-pub `
+  test/fixtures_test.dart `
+  test/foundation_destination_test.dart `
+  test/fix9_access_test.dart `
+  test/fix9_surfaces_test.dart
+```
+
+The [Android integration entry point](../integration_test/orbit_test.dart) takes `ORBIT_SEED` as base64 of the SQL file and `ORBIT_CASES` as base64 of the gzipped JSON via Dart defines. The separate [interruption harness](../integration_test/interruption.dart) also takes `ORBIT_SEED`. Test helpers and these entry points sit outside the production import graph.
 
 [Android fixtures](../tool/review/fixtures/) exercise gestures and text ranges, provide a rotation control and inspect browser intents without visiting a page. They are separate from the app source sets. The [notice route test](../tool/review/notice_routes_test.dart) needs the `BUNDLE_NOTICES` environment variable pointing to a gzip-compressed Flutter `NOTICES.Z` file.
 

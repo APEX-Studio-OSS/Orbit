@@ -6,16 +6,16 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use made-up data if you need to show a SQL example. Please keep personal details, real databases, private queries, screenshots with sensitive information and credentials out of public issues.
+        Use fictional data. Leave out private SQL, database files, recovery files and credentials. Check screenshots for personal details.
 
-        If you suspect a security vulnerability, use a private reporting channel. Please do not post the details here.
+        Report suspected vulnerabilities [privately](https://github.com/APEX-Studio-OSS/Orbit/security/policy).
 
   - type: input
     id: version
     attributes:
-      label: Orbit version
-      description: Check Settings → About for the version and build. If known, mention whether you used Google Play, the GitHub APK or a source build.
-      placeholder: "1.0.0 (13)"
+      label: Orbit version and build
+      description: Check Settings → About. Include the installation source if known.
+      placeholder: "1.0.0 (12), GitHub APK"
     validations:
       required: true
 
@@ -37,7 +37,8 @@ body:
         - Databases or chats
         - Saving or recovery
         - Profile, activity or settings
-        - Startup, layout or navigation
+        - Installation, update or startup
+        - Layout or navigation
         - Other
     validations:
       required: true
@@ -46,11 +47,7 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Describe the starting screen and the actions that led to the problem. Avoid repeating a step that could erase work.
-      placeholder: |
-        1. Open a new practice database.
-        2. Create a table with two columns.
-        3. Switch to Design.
+      description: Start with the screen you were on. Avoid repeating a step that could erase work.
     validations:
       required: true
 

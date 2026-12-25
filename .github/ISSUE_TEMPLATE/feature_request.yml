@@ -6,7 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Describe one improvement at a time. Use fictional examples and leave out private SQL, personal details and database files.
+        Suggest one change at a time. Use fictional examples and leave out private SQL, personal details and database files.
+
+        Report suspected vulnerabilities [privately](https://github.com/APEX-Studio-OSS/Orbit/security/policy).
 
   - type: textarea
     id: need

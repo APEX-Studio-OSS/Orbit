@@ -2,7 +2,9 @@
 
 ## Start a SQL chat
 
-Orbit opens in SQL mode. On a fresh install, **Workspace** is the proposed destination. Reading, typing and drafting leave the database list unchanged. Creating the first table creates Workspace. To give the first database a different name, create it before saving a table. No sample database is preloaded. Existing databases, including an edited School database, keep their data.
+Orbit opens in SQL mode with no sample database on a fresh install. You can read or draft SQL before saving anything. Creating your first table creates **Workspace**. To choose another name, open **Databases** in the sidebar, tap **+** and select the new database before creating a table.
+
+Try the [first query example](https://apexstudiooss.com/store/orbit/support/#example) in an empty database. Open **Design → books → Rows**, change the title and tap **Save**. Run the same query again in SQL chat. The new result shows your edit and the earlier result keeps the original title.
 
 Use the pencil or the optional Android **Start Chat** Quick Settings tile to begin a fresh chat. A new process also starts with an empty chat. Returning to a running task resumes it. Blank chats stay out of history.
 
@@ -12,11 +14,26 @@ The sidebar groups conversations by local date. Search by title, draft SQL or a 
 
 Use **Run**, Ctrl+Enter or Cmd+Enter to submit one statement. Enter adds a newline. The field grows to at most six lines, then scrolls. Pasting into the field leaves the text ready to edit. Use single quotes for text and double quotes for identifiers.
 
-`UPDATE` and `DELETE` need a top-level `WHERE` clause. Check which rows match with a `SELECT` first. Orbit asks for confirmation before dropping a table, deleting matching rows or updating multiple rows with SQL. Cancelling keeps the draft. Use **Stop** to interrupt a running read. Once a commit starts, wait for the outcome.
+Preview the rows you plan to change with a `SELECT` first. Orbit asks for confirmation before dropping a table, deleting matching rows or updating multiple rows with SQL. Cancelling keeps the draft. Use **Stop** to interrupt a running read. Once a commit starts, wait for the outcome.
 
-The chat shows the first few rows of a snapshot taken at run time. Expand a nonempty result to inspect or copy the captured rows, including headings. SQL `NULL`, the text `'NULL'`, empty text and numbers are distinct. If the first row exceeds the [preview limit](../README.md#sql-limits), select fewer columns or shorten a text expression. If the preview ends early, narrow the result with a filter.
+Expand a result to inspect or copy the captured rows and headings. SQL `NULL`, the text `'NULL'`, empty text and numbers are distinct. If the first row exceeds the [preview limit](#sql-limits), select fewer columns or shorten a text expression. If the preview ends early, narrow the result with a filter.
 
 When a query fails, read the original error and the local guidance together. **Return SQL To Draft** brings an eligible statement back to the editor. Review any suggested name before running the statement again.
+
+### SQL limits
+
+SQL chat supports a subset of SQLite. Each statement can contain up to **32 KiB** of UTF-8 text.
+
+| Task | Supported SQL |
+| --- | --- |
+| Read rows | `SELECT` |
+| Add one row | `INSERT INTO … VALUES` or `INSERT INTO … DEFAULT VALUES` |
+| Change or remove rows | `UPDATE` or `DELETE` with a top-level `WHERE` clause |
+| Change the schema | `CREATE TABLE`, `ALTER TABLE` with `ADD` or `RENAME`, and `DROP TABLE` |
+
+Each database supports up to **32 tables** with **32 columns** per table. Result previews stop at **100 rows** or **64 KiB** of JSON-encoded row data, whichever comes first.
+
+Scripts, user-managed transactions, attached databases, pragmas, triggers, custom indexes and binary results are unsupported. See [SQLite connections and limits](architecture.md#sqlite-connections-and-limits) for execution and storage limits.
 
 ### Local commands
 
@@ -67,4 +84,4 @@ Activity shows all-time attempts, active days, current streak and longest streak
 
 **About** displays the installed version and build. The APEX Studio credit, **Privacy Policy**, **Help & Support** and **Terms & Conditions** open in an external browser. If the browser cannot launch, use **Copy Link**. The pages require web access. **Licenses** opens a local list of packages and their notices.
 
-Clipboard copies leave the app. Clearing storage, uninstalling Orbit or losing the device can erase your only copy. Internal checkpoints protect transactions and cannot be used as personal backups. See the [privacy summary](../README.md#privacy-and-data-loss) and [recovery details](architecture.md#how-writes-recover).
+Copied text goes to the system clipboard. Use fictional data for practice. **Clearing storage, uninstalling Orbit or losing the device can erase your only copy.** Orbit creates [internal checkpoints](architecture.md#how-writes-recover) for some schema changes. You cannot use them to restore deleted work. See the [privacy policy](../PRIVACY.md) for details about storage and deletion.
